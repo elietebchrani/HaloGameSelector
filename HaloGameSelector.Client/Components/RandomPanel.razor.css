@@ -10,6 +10,124 @@
   color: var(--hgs-text-soft);
   margin: 0 0 14px;
 }
+.random-text {
+  max-width: 62ch;
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--hgs-text-muted);
+}
+.random-sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  max-width: 900px;
+  margin-bottom: 26px;
+}
+.random-size {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--hgs-line-strong);
+  background: var(--hgs-panel);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.random-size:focus-visible {
+  outline: 2px solid var(--hgs-cyan);
+  outline-offset: 2px;
+}
+.random-size:hover {
+  border-color: var(--hgs-line-bright);
+}
+.random-size-on {
+  border-color: var(--hgs-cyan);
+  background: var(--hgs-cyan-wash);
+}
+.random-size-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+.random-size-label {
+  font-family: var(--hgs-font-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hgs-text);
+}
+.random-size-sub {
+  font-family: var(--hgs-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--hgs-text-soft);
+}
+.random-search {
+  font-family: var(--hgs-font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 0;
+  background: var(--hgs-cyan);
+  color: var(--hgs-cyan-ink);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  padding: 14px 34px;
+}
+.random-search:disabled {
+  background: var(--hgs-line);
+  color: var(--hgs-text-dim);
+  cursor: not-allowed;
+}
+.random-search:focus-visible {
+  outline: 2px solid var(--hgs-cyan);
+  outline-offset: 2px;
+}
+.random-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  max-width: 900px;
+}
+.random-cancel {
+  font-family: var(--hgs-font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 14px 22px;
+  border: 1px solid var(--hgs-line-strong);
+  background: transparent;
+  color: var(--hgs-text-soft);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 12px 22px;
+  font-size: 17px;
+}
+.random-cancel:hover {
+  border-color: var(--hgs-line-bright);
+  color: var(--hgs-text);
+}
+.random-cancel:focus-visible {
+  outline: 2px solid var(--hgs-cyan);
+  outline-offset: 2px;
+}
 .roll {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -76,40 +194,9 @@
   margin-top: auto;
   padding-top: 22px;
 }
-.roll-search {
-  font-family: var(--hgs-font-display);
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 14px 34px;
-  border: 0;
-  background: var(--hgs-cyan);
-  color: var(--hgs-cyan-ink);
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  padding: 14px 28px;
-  font-size: 20px;
-  letter-spacing: 0.08em;
-}
-.roll-search:disabled {
-  background: var(--hgs-line);
-  color: var(--hgs-text-dim);
-  cursor: not-allowed;
-}
-.roll-search:focus-visible {
-  outline: 2px solid var(--hgs-cyan);
-  outline-offset: 2px;
-}
-.roll-search-busy {
-  background: var(--hgs-line);
-  color: var(--hgs-text-soft);
-}
-.roll-reroll {
+.roll-again {
   font-family: var(--hgs-font-display);
   font-weight: 600;
-  font-size: 20px;
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -117,14 +204,16 @@
   border: 1px solid var(--hgs-line-strong);
   background: transparent;
   color: var(--hgs-text-soft);
-  letter-spacing: 0.08em;
   cursor: pointer;
+  padding: 14px 28px;
+  font-size: 20px;
+  letter-spacing: 0.08em;
 }
-.roll-reroll:hover {
+.roll-again:hover {
   border-color: var(--hgs-line-bright);
   color: var(--hgs-text);
 }
-.roll-reroll:focus-visible {
+.roll-again:focus-visible {
   outline: 2px solid var(--hgs-cyan);
   outline-offset: 2px;
 }

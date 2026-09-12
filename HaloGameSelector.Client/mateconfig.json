@@ -63,6 +63,11 @@
       "input": "Components/TickBox.razor.less",
       "output": "Components/TickBox.razor.css",
       "minify": false
+    },
+    {
+      "input": "Components/SearchProgress.razor.less",
+      "output": "Components/SearchProgress.razor.css",
+      "minify": false
     }
   ]
 }

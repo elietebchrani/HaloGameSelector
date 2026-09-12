@@ -17,10 +17,11 @@
     [Parameter, EditorRequired]
     public required MatchmakingState State { get; set; }
 
+    // Random Game first, Unranked (the default) in the middle, Ranked last.
     private static readonly (MatchMode Mode, string Name, string Sub)[] Options =
     [
+        (MatchMode.Random, "Random Game", "Surprise me, search now"),
         (MatchMode.Unranked, "Unranked", "You pick everything"),
-        (MatchMode.Ranked, "Ranked", "Fixed playlists"),
-        (MatchMode.Random, "Random Game", "Surprise me, search now")
+        (MatchMode.Ranked, "Ranked", "Fixed playlists")
     ];
 }

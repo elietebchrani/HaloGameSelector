@@ -3,8 +3,24 @@
   padding-top: 8px;
 }
 .about-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
   padding-bottom: 26px;
   border-bottom: 1px solid var(--hgs-line);
+}
+.about-avatar {
+  flex: 0 0 auto;
+  width: 112px;
+  height: 112px;
+  border: 1px solid var(--hgs-line-strong);
+  background: var(--hgs-panel);
+  object-fit: cover;
+}
+.about-heading-group {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 .about-eyebrow {
   margin: 0 0 6px;
@@ -17,23 +33,24 @@
 .about-heading {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
 }
-.about-name {
+.about-tag {
   font-family: var(--hgs-font-display);
   font-weight: 700;
   font-size: 40px;
   line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hgs-text);
 }
-.about-tag {
+.about-name {
   font-family: var(--hgs-font-mono);
   font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-transform: none;
   color: var(--hgs-cyan);
 }
 .about-lede {
@@ -60,6 +77,9 @@
   font-size: 14.5px;
   line-height: 1.65;
   color: var(--hgs-text-muted);
+}
+.about-text + .about-text {
+  margin-top: 14px;
 }
 .links {
   display: grid;

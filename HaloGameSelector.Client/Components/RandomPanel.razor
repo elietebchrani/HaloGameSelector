@@ -1,12 +1,53 @@
-@* One game rolled from every team size, mode and map: the shortcut past the whole grid. *@
+@* Random Game backfills a match that is short a player: pick the team sizes you are
+   willing to join, and the mode and map are decided only once the search finishes. *@
 
 <section class="random">
-    <p class="random-note">Rolled from every team size, mode and map</p>
-
-    @if (State.Roll is { } roll)
+    @if (!State.Searching)
     {
+        <p class="random-note">Fills games that are short a player</p>
+
+        <p class="random-text">
+            Pick the team sizes you are willing to join. There is no mode, no map, no
+            choice beyond that: search, and you are dropped into whichever one of them
+            needs another player right now.
+        </p>
+
+        <div class="random-sizes">
+            @foreach (TeamSize size in MatchmakingCatalog.Sizes)
+            {
+                bool on = State.RandomSizesOn.Contains(size.Key);
+
+                <button type="button"
+                        class="random-size @(on ? "random-size-on" : null)"
+                        role="switch"
+                        aria-checked="@on"
+                        @onclick="() => State.ToggleRandomSize(size.Key)">
+                    <TickBox Checked="on" />
+                    <span class="random-size-text">
+                        <span class="random-size-label">@size.Label</span>
+                        <span class="random-size-sub">@size.Key · @size.Players players</span>
+                    </span>
+                </button>
+            }
+        </div>
+
+        <button type="button" class="random-search" disabled="@(!State.CanSearchRandom)" @onclick="State.StartSearch">
+            Search
+        </button>
+    }
+    else if (!State.MatchFound)
+    {
+        <div class="random-progress-row">
+            <SearchProgress Title="@($"Searching · {State.Elapsed}s")" Detail="@PoolLine" />
+            <button type="button" class="random-cancel" @onclick="State.CancelSearch">Cancel</button>
+        </div>
+    }
+    else if (State.Roll is { } roll)
+    {
+        <p class="random-note">You are in</p>
+
         <article class="roll">
-            <div class="roll-map" style="background-image: url('maps/@(roll.Map.Key).png')" role="img"
+            <div class="roll-map" style="background-image: url('maps/@(roll.Map.Key).webp')" role="img"
                  aria-label="@roll.Map.Name"></div>
 
             <div class="roll-body">
@@ -16,11 +57,7 @@
                 <p class="roll-detail">@roll.Objective.Detail</p>
 
                 <div class="roll-actions">
-                    <button type="button" class="roll-search @(State.Searching ? "roll-search-busy" : null)"
-                            @onclick="State.StartSearch">
-                        @(State.Searching ? $"Searching {State.Elapsed}s" : "Search this game")
-                    </button>
-                    <button type="button" class="roll-reroll" @onclick="State.Reroll">Reroll</button>
+                    <button type="button" class="roll-again" @onclick="State.CancelSearch">Search another</button>
                 </div>
             </div>
         </article>
@@ -30,4 +67,9 @@
 @code {
     [Parameter, EditorRequired]
     public required MatchmakingState State { get; set; }
+
+    private string PoolLine =>
+        string.Join(" + ", MatchmakingCatalog.Sizes
+            .Where(size => State.RandomSizesOn.Contains(size.Key))
+            .Select(size => size.Label));
 }

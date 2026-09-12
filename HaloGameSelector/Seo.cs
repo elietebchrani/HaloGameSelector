@@ -10,6 +10,8 @@ public static class Seo
 
 	public const string TikTokUrl = "https://tiktok.com/@DecoderSPK7";
 
+	public const string RepositoryUrl = "https://github.com/elietebchrani/HaloGameSelector";
+
 	/// <summary>schema.org Person for Elie Tebchrani, linked to the accounts that prove it.</summary>
 	public static Dictionary<string, object> Author() => new()
 	{

@@ -3,6 +3,13 @@
 <div class="shell">
     <SiteHeader />
 
+    @* Hidden by default; a media query in the stylesheet shows it below the
+       breakpoint the selector's grid and search bar need. *@
+    <p class="small-screen-notice" role="note">
+        Built for a large screen. Some of the layout gets cramped on a phone or a
+        narrow window.
+    </p>
+
     <main class="main">
         @Body
     </main>

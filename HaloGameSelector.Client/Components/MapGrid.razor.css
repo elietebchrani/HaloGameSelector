@@ -21,36 +21,6 @@
   margin: 0;
   letter-spacing: 0.1em;
 }
-.maps-bulk {
-  display: flex;
-  gap: 12px;
-}
-.bulk {
-  appearance: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: inherit;
-  cursor: pointer;
-  font-family: var(--hgs-font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--hgs-text-dim);
-}
-.bulk:focus-visible {
-  outline: 2px solid var(--hgs-cyan);
-  outline-offset: 2px;
-}
-.bulk:hover {
-  color: var(--hgs-text);
-}
-.bulk-all {
-  color: var(--hgs-cyan);
-}
 .maps-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));

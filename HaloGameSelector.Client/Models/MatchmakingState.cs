@@ -16,7 +16,6 @@ public sealed class MatchmakingState : IDisposable
 	public MatchmakingState()
 	{
 		Apply(libraries[0]);
-		Reroll();
 	}
 
 	/// <summary>Raised after any move, so the owning component can re-render.</summary>
@@ -39,10 +38,20 @@ public sealed class MatchmakingState : IDisposable
 
 	private Dictionary<string, SizeSelection> selections = [];
 
+	/// <summary>
+	/// Team sizes Random Game is allowed to drop the player into. Every size is
+	/// ticked to start with, since backfilling is meant to cast the widest net.
+	/// </summary>
+	public HashSet<string> RandomSizesOn { get; } = [.. MatchmakingCatalog.Sizes.Select(size => size.Key)];
+
 	public bool Searching { get; private set; }
 
 	public int Elapsed { get; private set; }
 
+	/// <summary>
+	/// The game Random Game rolled. Null until a Random search starts, and cleared
+	/// again on cancel, so nothing is revealed before the player is "matched".
+	/// </summary>
 	public Roll? Roll { get; private set; }
 
 	// Derived ------------------------------------------------------------------
@@ -73,6 +82,9 @@ public sealed class MatchmakingState : IDisposable
 
 	/// <summary>Whether the search has anything at all to look for.</summary>
 	public bool CanSearch => SizesOn.Count > 0;
+
+	/// <summary>Whether Random Game has at least one team size to draw from.</summary>
+	public bool CanSearchRandom => RandomSizesOn.Count > 0;
 
 	public bool MatchFound => Elapsed >= MatchFoundAfterSeconds;
 
@@ -143,41 +155,20 @@ public sealed class MatchmakingState : IDisposable
 			selection.Objectives.Add(objectiveKey);
 	});
 
-	public void AllObjectives() => Mutate(selection =>
-	{
-		selection.Objectives.Clear();
-		selection.Objectives.UnionWith(ActiveObjectives.Select(objective => objective.Key));
-	});
-
-	public void NoObjectives() => Mutate(selection => selection.Objectives.Clear());
-
 	public void ToggleMap(string mapKey) => Mutate(selection =>
 	{
 		if (!selection.Maps.Remove(mapKey))
 			selection.Maps.Add(mapKey);
 	});
 
-	public void AllMaps() => Mutate(selection =>
-	{
-		selection.Maps.Clear();
-		selection.Maps.UnionWith(ActiveMaps.Select(map => map.Key));
-	});
-
-	public void NoMaps() => Mutate(selection => selection.Maps.Clear());
-
 	// Random game --------------------------------------------------------------
 
-	/// <summary>Rolls one game out of every team size, mode and map.</summary>
-	public void Reroll()
+	/// <summary>Adds or removes a team size from the pool Random Game draws from.</summary>
+	public void ToggleRandomSize(string sizeKey)
 	{
-		TeamSize size = Pick(MatchmakingCatalog.Sizes);
+		if (!RandomSizesOn.Remove(sizeKey))
+			RandomSizesOn.Add(sizeKey);
 
-		Roll = new(
-			size,
-			Pick([.. MatchmakingCatalog.ObjectivesFor(size.Key)]),
-			Pick([.. MatchmakingCatalog.MapsFor(size.Key)]));
-
-		StopSearch();
 		Notify();
 	}
 
@@ -187,6 +178,15 @@ public sealed class MatchmakingState : IDisposable
 	{
 		if (Mode == MatchMode.Unranked && !CanSearch)
 			return;
+
+		if (Mode == MatchMode.Random)
+		{
+			if (!CanSearchRandom)
+				return;
+
+			// Rolled now, not before: the player is not meant to see it coming.
+			Roll = RollFrom(RandomSizesOn);
+		}
 
 		timer?.Dispose();
 		Searching = true;
@@ -205,6 +205,10 @@ public sealed class MatchmakingState : IDisposable
 	public void CancelSearch()
 	{
 		StopSearch();
+
+		// Random Game has nothing left to show once a search ends; clearing it here
+		// is what sends the panel back to its team-size picker instead of a stale roll.
+		Roll = null;
 		Notify();
 	}
 
@@ -237,6 +241,17 @@ public sealed class MatchmakingState : IDisposable
 		timer = null;
 		Searching = false;
 		Elapsed = 0;
+	}
+
+	/// <summary>Rolls one game out of the given team sizes and every mode and map that fits it.</summary>
+	private static Roll RollFrom(IReadOnlySet<string> sizeKeys)
+	{
+		TeamSize size = Pick([.. MatchmakingCatalog.Sizes.Where(s => sizeKeys.Contains(s.Key))]);
+
+		return new(
+			size,
+			Pick([.. MatchmakingCatalog.ObjectivesFor(size.Key)]),
+			Pick([.. MatchmakingCatalog.MapsFor(size.Key)]));
 	}
 
 	private static T Pick<T>(IReadOnlyList<T> items) => items[Random.Shared.Next(items.Count)];

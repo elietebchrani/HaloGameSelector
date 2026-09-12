@@ -15,3 +15,21 @@
 .main {
     flex: 1;
 }
+
+// Only surfaces below the width the selector's grid and search bar assume.
+.small-screen-notice {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .small-screen-notice {
+        display: block;
+        margin: 0 0 18px;
+        padding: 10px 14px;
+        border: 1px solid var(--hgs-amber-line);
+        background: var(--hgs-amber-wash);
+        color: var(--hgs-amber-bright);
+        font-size: 12.5px;
+        line-height: 1.5;
+    }
+}

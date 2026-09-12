@@ -5,23 +5,8 @@
     @if (State.Searching)
     {
         <div class="row">
-            <div class="progress-text">
-                <div class="progress-head">
-                    <span class="blip" aria-hidden="true"></span>
-                    <span class="progress-title">
-                        @(State.MatchFound ? "Match found" : $"Searching · {State.Elapsed}s")
-                    </span>
-                </div>
-                <p class="progress-detail">
-                    @(State.MatchFound
-                        ? "Aquarius · Strongholds · 4v4 · connecting"
-                        : $"{string.Join(" + ", State.ActiveSizes.Select(size => size.Label))} · your ticked modes and maps only")
-                </p>
-            </div>
-
-            <div class="bar" role="progressbar" aria-label="Searching for a match">
-                <div class="bar-sweep"></div>
-            </div>
+            <SearchProgress Title="@(State.MatchFound ? "Match found" : $"Searching · {State.Elapsed}s")"
+                            Detail="@SearchingDetail" />
 
             <button type="button" class="cancel" @onclick="State.CancelSearch">Cancel</button>
         </div>
@@ -65,4 +50,8 @@
     private string ComboLine => State.SizesOn.Count == 0
         ? "Pick a team size above"
         : $"{State.TotalObjectives} modes · {State.TotalMaps} maps ticked";
+
+    private string SearchingDetail => State.MatchFound
+        ? "Aquarius · Strongholds · 4v4 · connecting"
+        : $"{string.Join(" + ", State.ActiveSizes.Select(size => size.Label))} · your ticked modes and maps only";
 }

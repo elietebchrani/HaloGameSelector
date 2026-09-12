@@ -1,0 +1,24 @@
+@* The searching indicator: a pulsing dot, a title, a detail line and a sweeping bar.
+   Shared by the unranked search footer and Random Game's own search flow. *@
+
+<div class="progress">
+    <div class="progress-text">
+        <div class="progress-head">
+            <span class="blip" aria-hidden="true"></span>
+            <span class="progress-title">@Title</span>
+        </div>
+        <p class="progress-detail">@Detail</p>
+    </div>
+
+    <div class="bar" role="progressbar" aria-label="Searching for a match">
+        <div class="bar-sweep"></div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Title { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Detail { get; set; }
+}

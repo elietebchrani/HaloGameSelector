@@ -9,8 +9,12 @@ maps inside each one, save that combination as a library, and search only what y
 picked. Random Game rolls one match out of everything, for nights when nobody wants to
 decide.
 
+Built for a large screen: the team size tabs, the objectives and maps side by side, and
+the search bar all assume the room a desktop or a laptop gives them, not a phone.
+
 Designed and built by **Elie Tebchrani** (*Decoder*).
-[Twitter/X](https://x.com/elietebchrani) · [TikTok](https://tiktok.com/@DecoderSPK7)
+[Twitter/X](https://x.com/elietebchrani) · [TikTok](https://tiktok.com/@DecoderSPK7) ·
+[GitHub](https://github.com/elietebchrani/HaloGameSelector)
 
 ## Projects
 
