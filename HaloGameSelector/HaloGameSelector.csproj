@@ -26,4 +26,8 @@
 		<ProjectReference Include="..\HaloGameSelector.Client\HaloGameSelector.Client.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="wwwroot\maps\" />
+	</ItemGroup>
+
 </Project>

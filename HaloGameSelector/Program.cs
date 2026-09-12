@@ -29,7 +29,7 @@ builder.Services.AddCloudWeb(config =>
             Url = "/img/social-card.png",
             Width = 1200,
             Height = 630,
-            Alt = "Halo Game Selector — pick the team sizes, modes and maps you want"
+            Alt = "Halo Game Selector: pick the team sizes, modes and maps you want"
         })
         .SetTwitterCreator("@elietebchrani")
         .AddHeadLinks(

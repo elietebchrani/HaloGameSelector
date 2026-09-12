@@ -38,5 +38,13 @@
       "output": "Components/Pages/About.razor.css",
       "minify": false
     }
+  ],
+  "images": [
+    {
+      "input": "src/maps/**/*",
+      "output": "wwwroot/maps",
+      "outputFormat": "webp",
+      "maxWidth": 400
+    }
   ]
 }
