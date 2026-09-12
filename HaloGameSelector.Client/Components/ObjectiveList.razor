@@ -1,0 +1,37 @@
+@* The modes playable at the team size on screen. *@
+
+<section class="objectives">
+    <header class="objectives-head">
+        <h3 class="objectives-title">Objectives</h3>
+
+        <div class="objectives-bulk">
+            <button type="button" class="bulk bulk-all" @onclick="State.AllObjectives">All</button>
+            <button type="button" class="bulk" @onclick="State.NoObjectives">None</button>
+        </div>
+    </header>
+
+    <div class="objectives-rows">
+        @foreach (Objective objective in State.ActiveObjectives)
+        {
+            bool ticked = State.Current.Objectives.Contains(objective.Key);
+
+            <button type="button"
+                    class="objective @(ticked ? "objective-on" : null)"
+                    role="switch"
+                    aria-checked="@ticked"
+                    @onclick="() => State.ToggleObjective(objective.Key)">
+                <TickBox Checked="ticked" />
+
+                <span class="objective-text">
+                    <span class="objective-name">@objective.Name</span>
+                    <span class="objective-detail">@objective.Detail</span>
+                </span>
+            </button>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public required MatchmakingState State { get; set; }
+}

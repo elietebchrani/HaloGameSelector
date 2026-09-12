@@ -1,0 +1,68 @@
+{
+  "builds": [
+    {
+      "name": "dev",
+      "css": {
+        "minify": false,
+        "sourceMap": false
+      }
+    }
+  ],
+  "files": [
+    {
+      "input": "Components/MatchmakingBoard.razor.less",
+      "output": "Components/MatchmakingBoard.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/ModeTabs.razor.less",
+      "output": "Components/ModeTabs.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/RankedPanel.razor.less",
+      "output": "Components/RankedPanel.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/RandomPanel.razor.less",
+      "output": "Components/RandomPanel.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/UnrankedPanel.razor.less",
+      "output": "Components/UnrankedPanel.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/LibraryBar.razor.less",
+      "output": "Components/LibraryBar.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/SizeTabs.razor.less",
+      "output": "Components/SizeTabs.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/ObjectiveList.razor.less",
+      "output": "Components/ObjectiveList.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/MapGrid.razor.less",
+      "output": "Components/MapGrid.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/SearchFooter.razor.less",
+      "output": "Components/SearchFooter.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/TickBox.razor.less",
+      "output": "Components/TickBox.razor.css",
+      "minify": false
+    }
+  ]
+}

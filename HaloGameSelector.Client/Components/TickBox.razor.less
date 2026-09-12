@@ -1,0 +1,29 @@
+@import (reference) "../src/less/lib.less";
+
+.tick {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--tick-box);
+    height: var(--tick-box);
+    border: 1px solid var(--hgs-line-bright);
+    transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.tick-fill {
+    width: 0;
+    height: 0;
+    background: var(--hgs-cyan);
+    transition: width 0.12s ease, height 0.12s ease;
+}
+
+.tick-on {
+    border-color: var(--hgs-cyan);
+    background: var(--hgs-cyan-wash);
+
+    .tick-fill {
+        width: calc(var(--tick-box) * 0.55);
+        height: calc(var(--tick-box) * 0.55);
+    }
+}

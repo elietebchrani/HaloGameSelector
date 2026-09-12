@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+@* CloudBlazor.Web emits the charset and viewport tags itself, so they are deliberately
+   absent here — a second pair would only contradict the first. *@
+<head>
+    @*
+        <base> has to precede every relative URL in the document. CloudBlazor.Web emits
+        relative bundle paths, so the placeholder below it would otherwise resolve them
+        against the current path and 404 on any nested route.
+    *@
+    <base href="/" />
+
+    @* Where CloudBlazor.Web renders the managed head: metadata, social cards, robots
+       directives, asset bundles and the CloudBlazor script. *@
+    <CloudHeadPlaceholder />
+
+    <ImportMap />
+</head>
+
+<body>
+    <Routes />
+
+    <div id="blazor-error-ui" data-nosnippet>
+        Something went wrong. Reloading the page usually clears it.
+        <a href=".">Reload</a>
+        <span class="dismiss">&times;</span>
+    </div>
+
+    <script src="_framework/blazor.web.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+.objectives {
+  border: 1px solid var(--hgs-line);
+  background: var(--hgs-panel);
+}
+.objectives-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hgs-line);
+}
+.objectives-title {
+  font-family: var(--hgs-font-display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+.objectives-bulk {
+  display: flex;
+  gap: 12px;
+}
+.bulk {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  font-family: var(--hgs-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hgs-text-dim);
+}
+.bulk:focus-visible {
+  outline: 2px solid var(--hgs-cyan);
+  outline-offset: 2px;
+}
+.bulk:hover {
+  color: var(--hgs-text);
+}
+.bulk-all {
+  color: var(--hgs-cyan);
+}
+.objectives-rows {
+  display: flex;
+  flex-direction: column;
+}
+.objective {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--hgs-line-soft);
+}
+.objective:focus-visible {
+  outline: 2px solid var(--hgs-cyan);
+  outline-offset: 2px;
+}
+.objective:hover {
+  background: var(--hgs-panel-active);
+}
+.objective-on {
+  background: var(--hgs-cyan-tint);
+}
+.objective-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.objective-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--hgs-text);
+}
+.objective-detail {
+  font-size: 12px;
+  color: var(--hgs-text-dim);
+}

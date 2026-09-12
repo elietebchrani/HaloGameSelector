@@ -1,0 +1,15 @@
+@* The square tick used by every list in the selector. Decorative: the surrounding
+   button carries the label and the pressed state. *@
+
+<span class="tick @(Checked ? "tick-on" : null)" style="--tick-box: @(Size)px" aria-hidden="true">
+    <span class="tick-fill"></span>
+</span>
+
+@code {
+    [Parameter]
+    public bool Checked { get; set; }
+
+    /// <summary>Outer edge length in pixels.</summary>
+    [Parameter]
+    public int Size { get; set; } = 18;
+}

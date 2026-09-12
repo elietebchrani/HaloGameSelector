@@ -1,0 +1,95 @@
+@import (reference) "../src/less/lib.less";
+
+.random {
+    padding: 34px 0;
+}
+
+.random-note {
+    .caption(var(--hgs-text-soft));
+
+    margin: 0 0 14px;
+}
+
+.roll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    border: 1px solid var(--hgs-line);
+    background: var(--hgs-panel);
+
+    @media (max-width: 720px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
+.roll-map {
+    min-height: 240px;
+    background-color: var(--hgs-slot);
+    background-position: center;
+    background-size: cover;
+}
+
+.roll-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 26px 26px 26px 6px;
+
+    @media (max-width: 720px) {
+        padding: 22px;
+    }
+}
+
+.roll-objective {
+    .display(42px);
+
+    margin: 0;
+}
+
+.roll-map-name {
+    .display(24px; 600);
+
+    margin: 0;
+    color: var(--hgs-cyan);
+}
+
+.roll-size {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--hgs-text-soft);
+}
+
+.roll-detail {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--hgs-text-muted);
+}
+
+.roll-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+.roll-search {
+    .button-solid();
+    .focus-ring();
+
+    padding: 14px 28px;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+}
+
+// Mid-search the button turns into a read-only counter.
+.roll-search-busy {
+    background: var(--hgs-line);
+    color: var(--hgs-text-soft);
+}
+
+.roll-reroll {
+    .button-ghost();
+    .focus-ring();
+}

@@ -1,0 +1,73 @@
+@page "/about"
+@inject CloudPage CloudPage
+
+<article class="about">
+    <header class="about-head">
+        <p class="about-eyebrow">About</p>
+        <h1 class="about-heading">Elie Tebchrani <span class="about-tag">Decoder</span></h1>
+        <p class="about-lede">
+            Decoder is my gamertag. This selector is a fan concept I designed and built:
+            unranked matchmaking where the player, not the playlist, decides what shows up.
+        </p>
+    </header>
+
+    <section class="about-section">
+        <h2 class="about-title">Find me</h2>
+
+        <ul class="links">
+            <li class="link-row">
+                <a class="link" href="@Seo.TwitterUrl" target="_blank" rel="me noopener">
+                    <span class="link-label">X / Twitter</span>
+                    <span class="link-handle">@@elietebchrani</span>
+                </a>
+            </li>
+            <li class="link-row">
+                <a class="link" href="@Seo.TikTokUrl" target="_blank" rel="me noopener">
+                    <span class="link-label">TikTok · gaming</span>
+                    <span class="link-handle">@@DecoderSPK7</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="about-section">
+        <h2 class="about-title">The idea</h2>
+
+        <p class="about-text">
+            Ranked is left exactly as it is — a fixed pool is what makes ratings comparable.
+            Unranked is the part worth changing: tick the team sizes you are up for, then the
+            modes and maps inside each one, save the whole thing as a library, and search only
+            that. Random Game is the shortcut for nights when nobody wants to decide.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2 class="about-title">How it is built</h2>
+
+        <p class="about-text">
+            Blazor WebAssembly for the selector, statically rendered pages around it.
+            <a class="inline-link" href="https://www.nuget.org/packages/AngryMonkey.CloudBlazor.Web" target="_blank" rel="noopener">CloudBlazor.Web</a>
+            owns the document head — title, social cards, robots directives, sitemap and
+            bundles — and
+            <a class="inline-link" href="https://www.nuget.org/packages/AngryMonkey.CloudMate" target="_blank" rel="noopener">CloudMate</a>
+            compiles every <code>.less</code> file into the <code>.css</code> next to its
+            component, so each one keeps its own isolated styles.
+        </p>
+    </section>
+</article>
+
+@code {
+    protected override void OnInitialized() =>
+        CloudPage
+            .SetTitle("About Decoder")
+            .SetDescription("Elie Tebchrani — Decoder — designed and built this Halo Infinite matchmaking concept. Find him on X and TikTok.")
+            .SetKeywords("elie tebchrani, decoder, decoderspk7, halo, game design, blazor")
+            .SetCanonical("/about")
+            .SetOpenGraphType("profile")
+            .AddStructuredData(new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "ProfilePage",
+                ["mainEntity"] = Seo.Author()
+            });
+}

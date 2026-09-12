@@ -1,0 +1,68 @@
+@* Sticks to the bottom of the viewport in unranked mode: what the search covers on the
+   left, the search itself on the right. *@
+
+<div class="footer">
+    @if (State.Searching)
+    {
+        <div class="row">
+            <div class="progress-text">
+                <div class="progress-head">
+                    <span class="blip" aria-hidden="true"></span>
+                    <span class="progress-title">
+                        @(State.MatchFound ? "Match found" : $"Searching · {State.Elapsed}s")
+                    </span>
+                </div>
+                <p class="progress-detail">
+                    @(State.MatchFound
+                        ? "Aquarius · Strongholds · 4v4 · connecting"
+                        : $"{string.Join(" + ", State.ActiveSizes.Select(size => size.Label))} · your ticked modes and maps only")
+                </p>
+            </div>
+
+            <div class="bar" role="progressbar" aria-label="Searching for a match">
+                <div class="bar-sweep"></div>
+            </div>
+
+            <button type="button" class="cancel" @onclick="State.CancelSearch">Cancel</button>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="summary">
+                <span class="summary-line">@SummaryLine</span>
+                <span class="summary-combo">@ComboLine</span>
+            </div>
+
+            <div class="search-slot">
+                <button type="button" class="search" disabled="@(!State.CanSearch)" @onclick="State.StartSearch">
+                    Search
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required MatchmakingState State { get; set; }
+
+    private string SummaryLine
+    {
+        get
+        {
+            int count = State.SizesOn.Count;
+
+            if (count == 0)
+                return "Nothing selected";
+
+            string noun = count == 1 ? "team size" : "team sizes";
+
+            return $"{count} {noun} · {string.Join(", ", State.ActiveSizes.Select(size => size.Label))}";
+        }
+    }
+
+    private string ComboLine => State.SizesOn.Count == 0
+        ? "Pick a team size above"
+        : $"{State.TotalObjectives} modes · {State.TotalMaps} maps ticked";
+}

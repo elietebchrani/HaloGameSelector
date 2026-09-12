@@ -1,0 +1,31 @@
+@* Two separate controls per team size: the tick decides whether it is in the search,
+   the label decides which one's maps and modes are on screen. *@
+
+<div class="sizes">
+    @foreach (TeamSize size in MatchmakingCatalog.Sizes)
+    {
+        bool inSearch = State.SizesOn.Contains(size.Key);
+        bool showing = State.ActiveTab == size.Key;
+
+        <div class="size @(showing ? "size-showing" : null)">
+            <button type="button"
+                    class="size-tick"
+                    role="switch"
+                    aria-checked="@inSearch"
+                    aria-label="@(size.Label) in the search"
+                    @onclick="() => State.ToggleSize(size.Key)">
+                <TickBox Checked="inSearch" />
+            </button>
+
+            <button type="button" class="size-open" @onclick="() => State.SelectTab(size.Key)">
+                <span class="size-label">@size.Label</span>
+                <span class="size-sub">@size.Key · @size.Players players</span>
+            </button>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required MatchmakingState State { get; set; }
+}

@@ -1,0 +1,14 @@
+@page "/not-found"
+@inject CloudPage CloudPage
+
+<StatusPage Code="404"
+            Heading="No such page"
+            Text="That route does not exist. The selector is back this way." />
+
+@code {
+    protected override void OnInitialized() =>
+        CloudPage
+            .SetTitle("Page not found")
+            .SetDescription("That route does not exist.")
+            .SetIndexPage(false);
+}

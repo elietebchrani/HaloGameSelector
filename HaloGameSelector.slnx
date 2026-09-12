@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+  </Configurations>
+  <Project Path="HaloGameSelector/HaloGameSelector.csproj" />
+  <Project Path="HaloGameSelector.Client/HaloGameSelector.Client.csproj" />
+</Solution>

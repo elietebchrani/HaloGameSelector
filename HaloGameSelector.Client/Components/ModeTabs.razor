@@ -1,0 +1,26 @@
+@* Unranked / Ranked / Random Game. Each mode swaps the whole panel below. *@
+
+<nav class="modes" aria-label="Matchmaking mode">
+    @foreach ((MatchMode mode, string name, string sub) in Options)
+    {
+        <button type="button"
+                class="mode @(State.Mode == mode ? "mode-on" : null)"
+                aria-pressed="@(State.Mode == mode)"
+                @onclick="() => State.SetMode(mode)">
+            <span class="mode-name">@name</span>
+            <span class="mode-sub">@sub</span>
+        </button>
+    }
+</nav>
+
+@code {
+    [Parameter, EditorRequired]
+    public required MatchmakingState State { get; set; }
+
+    private static readonly (MatchMode Mode, string Name, string Sub)[] Options =
+    [
+        (MatchMode.Unranked, "Unranked", "You pick everything"),
+        (MatchMode.Ranked, "Ranked", "Fixed playlists"),
+        (MatchMode.Random, "Random Game", "Surprise me, search now")
+    ];
+}

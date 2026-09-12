@@ -1,0 +1,51 @@
+@implements IDisposable
+
+@* The interactive half of the home page. Prerendered on the server so crawlers and the
+   first paint both get the real thing, then handed to WebAssembly. *@
+
+<div class="board">
+    <header class="board-head">
+        <div class="board-title">
+            <p class="board-eyebrow">Fan concept · matchmaking v2</p>
+            <h1 class="board-heading">Find a match</h1>
+        </div>
+
+        <ModeTabs State="state" />
+    </header>
+
+    @switch (state.Mode)
+    {
+        case MatchMode.Ranked:
+            <RankedPanel />
+            break;
+
+        case MatchMode.Random:
+            <RandomPanel State="state" />
+            break;
+
+        default:
+            <UnrankedPanel State="state" />
+            break;
+    }
+
+    @* The footer is the unranked search; ranked and random start their own. *@
+    @if (state.Mode == MatchMode.Unranked)
+    {
+        <SearchFooter State="state" />
+    }
+</div>
+
+@code {
+    private readonly MatchmakingState state = new();
+
+    protected override void OnInitialized() => state.Changed += OnStateChanged;
+
+    // The search timer ticks on a thread pool thread, so hop back to the renderer.
+    private void OnStateChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        state.Changed -= OnStateChanged;
+        state.Dispose();
+    }
+}

@@ -1,0 +1,172 @@
+// Halo Game Selector — global stylesheet.
+//
+// Compiled to wwwroot/css/app.css by CloudMate (see mateconfig.json). Never edit the
+// generated .css directly.
+//
+// Everything here is either a design token or a document-level rule. Component styling
+// lives next to each component as a scoped .razor.less, which is why this file stays
+// short: the palette is exposed as custom properties so both the statically rendered
+// pages and the WebAssembly components draw from one source.
+
+// Palette ------------------------------------------------------------------
+
+@bg:              #08090b;
+@bg-glow:         #0e1319;
+
+@panel:           #0b0e12;
+@panel-card:      #0c1014;
+@panel-raised:    #0f1319;
+@panel-active:    #131922;
+@slot:            #10151a;
+@slot-stripe:     #151a20;
+
+@line-soft:       #14181d;
+@line:            #1c2127;
+@line-strong:     #2a323b;
+@line-bright:     #414b56;
+
+@text:            #e8ecef;
+@text-soft:       #b6c0c9;
+@text-muted:      #9aa5b1;
+@text-dim:        #7d8792;
+@text-faint:      #5f6a76;
+
+// The accent is stated in oklch so the two steps stay perceptually even.
+@cyan:            oklch(0.78 0.14 195);
+@cyan-bright:     oklch(0.86 0.12 195);
+@cyan-ink:        #04252b;
+
+@amber:           oklch(0.78 0.14 75);
+@amber-bright:    oklch(0.86 0.12 75);
+
+@font-display:    "Saira Condensed", "Arial Narrow", sans-serif;
+@font-body:       Barlow, system-ui, -apple-system, "Segoe UI", sans-serif;
+@font-mono:       "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+:root {
+    --hgs-bg: @bg;
+    --hgs-bg-glow: @bg-glow;
+
+    --hgs-panel: @panel;
+    --hgs-panel-card: @panel-card;
+    --hgs-panel-raised: @panel-raised;
+    --hgs-panel-active: @panel-active;
+    --hgs-slot: @slot;
+    --hgs-slot-stripe: @slot-stripe;
+    --hgs-footer: rgba(10, 12, 15, 0.94);
+
+    --hgs-line-soft: @line-soft;
+    --hgs-line: @line;
+    --hgs-line-strong: @line-strong;
+    --hgs-line-bright: @line-bright;
+
+    --hgs-text: @text;
+    --hgs-text-soft: @text-soft;
+    --hgs-text-muted: @text-muted;
+    --hgs-text-dim: @text-dim;
+    --hgs-text-faint: @text-faint;
+
+    --hgs-cyan: @cyan;
+    --hgs-cyan-bright: @cyan-bright;
+    --hgs-cyan-ink: @cyan-ink;
+    // Washes are stated in rgba rather than a colour function so they stay translucent.
+    --hgs-cyan-wash: rgba(34, 211, 238, 0.07);
+    --hgs-cyan-tint: rgba(34, 211, 238, 0.05);
+    --hgs-cyan-line: rgba(34, 211, 238, 0.4);
+
+    --hgs-amber: @amber;
+    --hgs-amber-bright: @amber-bright;
+    --hgs-amber-line: rgba(245, 180, 90, 0.35);
+    --hgs-amber-wash: rgba(245, 180, 90, 0.06);
+
+    --hgs-font-display: @font-display;
+    --hgs-font-body: @font-body;
+    --hgs-font-mono: @font-mono;
+
+    color-scheme: dark;
+}
+
+// Document -----------------------------------------------------------------
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    // The fixed search bar is the only thing anchored to the viewport, so smooth
+    // anchor scrolling is safe here.
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    // The glow sits behind the header and fades out before the panels start.
+    background: @bg radial-gradient(120% 80% at 50% 0%, @bg-glow 0%, @bg 60%) no-repeat;
+    color: @text;
+    font-family: @font-body;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: @cyan;
+
+    &:hover {
+        color: @cyan-bright;
+    }
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+}
+
+// Blazor's own error banner, restyled to match the rest.
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 12px clamp(16px, 3vw, 48px);
+    border-top: 1px solid @amber;
+    background: #1c1408;
+    color: @amber-bright;
+    font-size: 13.5px;
+
+    .dismiss {
+        float: right;
+        cursor: pointer;
+    }
+}
+
+// Scrollbars ---------------------------------------------------------------
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: #22262c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

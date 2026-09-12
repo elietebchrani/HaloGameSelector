@@ -1,0 +1,19 @@
+@* The 404 and error pages are the same block with different words. *@
+
+<section class="status">
+    <p class="status-code">@Code</p>
+    <h1 class="status-heading">@Heading</h1>
+    <p class="status-text">@Text</p>
+    <a class="status-action" href="/">Back to the selector</a>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public required string Code { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Heading { get; set; }
+
+    [Parameter, EditorRequired]
+    public required string Text { get; set; }
+}

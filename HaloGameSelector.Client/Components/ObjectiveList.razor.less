@@ -1,0 +1,80 @@
+@import (reference) "../src/less/lib.less";
+
+.objectives {
+    .panel();
+}
+
+.objectives-head {
+    .panel-header();
+}
+
+.objectives-title {
+    .display(17px; 600);
+
+    margin: 0;
+    letter-spacing: 0.1em;
+}
+
+.objectives-bulk {
+    display: flex;
+    gap: 12px;
+}
+
+.bulk {
+    .button-reset();
+    .mono(10.5px);
+    .focus-ring();
+
+    text-transform: uppercase;
+    color: var(--hgs-text-dim);
+
+    &:hover {
+        color: var(--hgs-text);
+    }
+}
+
+.bulk-all {
+    color: var(--hgs-cyan);
+}
+
+.objectives-rows {
+    display: flex;
+    flex-direction: column;
+}
+
+.objective {
+    .button-reset();
+    .focus-ring();
+
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--hgs-line-soft);
+
+    &:hover {
+        background: var(--hgs-panel-active);
+    }
+}
+
+.objective-on {
+    background: var(--hgs-cyan-tint);
+}
+
+.objective-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.objective-name {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--hgs-text);
+}
+
+.objective-detail {
+    font-size: 12px;
+    color: var(--hgs-text-dim);
+}

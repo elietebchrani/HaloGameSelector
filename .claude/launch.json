@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "HaloGameSelector",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "HaloGameSelector/HaloGameSelector.csproj", "--launch-profile", "http"],
+      "port": 5210
+    }
+  ]
+}

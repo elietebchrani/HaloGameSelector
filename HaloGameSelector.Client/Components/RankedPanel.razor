@@ -1,0 +1,21 @@
+@* Ranked is shown unchanged on purpose: a fixed pool is what makes ratings comparable. *@
+
+<section class="ranked">
+    <p class="ranked-note">Unchanged · curated playlists, locked maps &amp; modes</p>
+
+    <div class="ranked-grid">
+        @foreach (RankedPlaylist playlist in MatchmakingCatalog.RankedPlaylists)
+        {
+            <article class="playlist">
+                <h3 class="playlist-name">@playlist.Name</h3>
+                <p class="playlist-detail">@playlist.Detail</p>
+                <p class="playlist-rank">@playlist.Rank</p>
+            </article>
+        }
+    </div>
+
+    <p class="ranked-footnote">
+        Ranked keeps the old structure on purpose: a fixed pool is what makes ratings
+        comparable. Everything else here only changes unranked.
+    </p>
+</section>

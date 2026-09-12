@@ -1,0 +1,40 @@
+@* The maps playable at the team size on screen. *@
+
+<section class="maps">
+    <header class="maps-head">
+        <h3 class="maps-title">Maps</h3>
+
+        <div class="maps-bulk">
+            <button type="button" class="bulk bulk-all" @onclick="State.AllMaps">All</button>
+            <button type="button" class="bulk" @onclick="State.NoMaps">None</button>
+        </div>
+    </header>
+
+    <div class="maps-grid">
+        @foreach (HaloMap map in State.ActiveMaps)
+        {
+            bool ticked = State.Current.Maps.Contains(map.Key);
+
+            <button type="button"
+                    class="map @(ticked ? "map-on" : null)"
+                    role="switch"
+                    aria-checked="@ticked"
+                    @onclick="() => State.ToggleMap(map.Key)">
+                <span class="map-shot">
+                    <img class="map-image" src="maps/@(map.Key).png" alt="" loading="lazy" width="327" height="177" />
+                    <span class="map-kind">@map.Kind</span>
+                </span>
+
+                <span class="map-row">
+                    <TickBox Checked="ticked" Size="20" />
+                    <span class="map-name">@map.Name</span>
+                </span>
+            </button>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public required MatchmakingState State { get; set; }
+}

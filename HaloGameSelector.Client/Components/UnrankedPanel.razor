@@ -1,0 +1,48 @@
+@* The part the concept actually changes: the player ticks the team sizes, modes and
+   maps they want, and the search only draws from those. *@
+
+<section class="unranked">
+    <LibraryBar State="State" />
+    <SizeTabs State="State" />
+
+    <div class="active">
+        <h2 class="active-label">
+            @(State.ActiveSize is { } size ? $"{size.Label} · {size.Key} · {size.Players} players" : string.Empty)
+        </h2>
+        <p class="active-hint">
+            @(State.ActiveTabDisabled ? "Not in the search" : "In the search") ·
+            @TickedObjectives/@State.ActiveObjectives.Count modes ·
+            @TickedMaps/@State.ActiveMaps.Count maps
+        </p>
+    </div>
+
+    @if (State.ActiveTabDisabled && State.ActiveSize is { } disabled)
+    {
+        <div class="notice" role="status">
+            <p class="notice-text">
+                @disabled.Label (@disabled.Key) is not ticked, so its modes and maps are disabled.
+            </p>
+            <button type="button" class="notice-action" @onclick="State.EnableActiveTab">
+                Tick @disabled.Label
+            </button>
+        </div>
+    }
+
+    @* aria-hidden mirrors the pointer-events lock: a size that is out of the search is
+       shown for reference, not for editing. *@
+    <div class="grid @(State.ActiveTabDisabled ? "grid-off" : null)" aria-hidden="@State.ActiveTabDisabled">
+        <ObjectiveList State="State" />
+        <MapGrid State="State" />
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public required MatchmakingState State { get; set; }
+
+    private int TickedObjectives =>
+        State.ActiveObjectives.Count(objective => State.Current.Objectives.Contains(objective.Key));
+
+    private int TickedMaps =>
+        State.ActiveMaps.Count(map => State.Current.Maps.Contains(map.Key));
+}

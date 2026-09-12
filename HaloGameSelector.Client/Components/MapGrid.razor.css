@@ -1,0 +1,123 @@
+.maps {
+  border: 1px solid var(--hgs-line);
+  background: var(--hgs-panel);
+}
+.maps-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hgs-line);
+}
+.maps-title {
+  font-family: var(--hgs-font-display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+.maps-bulk {
+  display: flex;
+  gap: 12px;
+}
+.bulk {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  font-family: var(--hgs-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hgs-text-dim);
+}
+.bulk:focus-visible {
+  outline: 2px solid var(--hgs-cyan);
+  outline-offset: 2px;
+}
+.bulk:hover {
+  color: var(--hgs-text);
+}
+.bulk-all {
+  color: var(--hgs-cyan);
+}
+.maps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+.map {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  display: block;
+  border: 1px solid var(--hgs-line);
+  background: var(--hgs-panel-card);
+  opacity: 0.92;
+  transition: border-color 0.12s ease, opacity 0.12s ease;
+}
+.map:focus-visible {
+  outline: 2px solid var(--hgs-cyan);
+  outline-offset: 2px;
+}
+.map:hover {
+  border-color: var(--hgs-line-bright);
+  opacity: 1;
+}
+.map-on {
+  border-color: var(--hgs-cyan);
+  background: linear-gradient(180deg, var(--hgs-cyan-tint), var(--hgs-panel-card));
+  opacity: 1;
+}
+.map-shot {
+  position: relative;
+  display: block;
+  height: 86px;
+  background-image: repeating-linear-gradient(135deg, var(--hgs-slot-stripe) 0 6px, var(--hgs-slot) 6px 12px);
+}
+.map-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.map-kind {
+  font-family: var(--hgs-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  letter-spacing: 0.08em;
+  color: var(--hgs-text-soft);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+}
+.map-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 10px;
+}
+.map-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: 0.01em;
+}

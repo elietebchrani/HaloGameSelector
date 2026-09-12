@@ -1,0 +1,17 @@
+.shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+    // The bottom pad clears the fixed search bar on the selector page, which grows
+    // taller once its two halves stop fitting on one line.
+    padding: 20px clamp(16px, 3vw, 48px) 140px;
+
+    @media (max-width: 620px) {
+        padding-bottom: 200px;
+    }
+}
+
+.main {
+    flex: 1;
+}

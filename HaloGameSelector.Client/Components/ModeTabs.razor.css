@@ -1,0 +1,49 @@
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mode {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  border: 1px solid var(--hgs-line-strong);
+  background: transparent;
+  color: var(--hgs-text-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+  padding: 10px 20px;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.mode:focus-visible {
+  outline: 2px solid var(--hgs-cyan);
+  outline-offset: 2px;
+}
+.mode:hover {
+  border-color: var(--hgs-line-bright);
+}
+.mode-on {
+  border: 1px solid var(--hgs-cyan);
+  background: var(--hgs-cyan-wash);
+  color: var(--hgs-text);
+}
+.mode-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+.mode-sub {
+  font-family: var(--hgs-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hgs-text-dim);
+}

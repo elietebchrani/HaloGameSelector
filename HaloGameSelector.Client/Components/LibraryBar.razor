@@ -1,0 +1,30 @@
+@* Saved presets. Picking one replaces every tick below; the marker on the right says
+   whether what is on screen still matches the preset it came from. *@
+
+<div class="libraries">
+    <span class="libraries-label">Library</span>
+
+    @foreach (MatchmakingLibrary library in State.Libraries)
+    {
+        <button type="button"
+                class="library @(State.ActiveLibrary == library.Name ? "library-on" : null)"
+                aria-pressed="@(State.ActiveLibrary == library.Name)"
+                @onclick="() => State.PickLibrary(library)">
+            <span class="library-name">@library.Name</span>
+            <span class="library-summary">@(library.SizesOn.Count > 0 ? library.Summary : "custom")</span>
+        </button>
+    }
+
+    <button type="button" class="library-save" @onclick="State.SaveLibrary">
+        <span class="library-save-sign" aria-hidden="true">+</span> Save current as library
+    </button>
+
+    <span class="libraries-state">
+        @(State.Dirty ? $"Unsaved changes to “{State.ActiveLibrary}”" : "Saved")
+    </span>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public required MatchmakingState State { get; set; }
+}

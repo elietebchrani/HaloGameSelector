@@ -1,0 +1,53 @@
+.ranked {
+  padding: 40px 0;
+}
+.ranked-note {
+  font-family: var(--hgs-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hgs-text-soft);
+  margin: 0 0 14px;
+}
+.ranked-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+  padding: 20px;
+  border: 1px solid var(--hgs-line);
+  background: linear-gradient(180deg, var(--hgs-panel-raised), var(--hgs-panel));
+}
+.playlist-name {
+  font-family: var(--hgs-font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.playlist-detail {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--hgs-text-muted);
+}
+.playlist-rank {
+  font-family: var(--hgs-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  margin: auto 0 0;
+  color: var(--hgs-amber);
+}
+.ranked-footnote {
+  max-width: 620px;
+  margin: 26px 0 0;
+  font-size: 14px;
+  color: var(--hgs-text-dim);
+}

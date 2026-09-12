@@ -1,0 +1,83 @@
+@import (reference) "../src/less/lib.less";
+
+.libraries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 16px 0 18px;
+}
+
+.libraries-label {
+    .caption();
+
+    margin-right: 6px;
+}
+
+.library {
+    .button-reset();
+    .focus-ring();
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 14px;
+    border: 1px solid var(--hgs-line-strong);
+    background: var(--hgs-panel);
+    color: var(--hgs-text-soft);
+    transition: border-color 0.12s ease, background 0.12s ease;
+
+    &:hover {
+        border-color: var(--hgs-line-bright);
+    }
+}
+
+.library-on {
+    border-color: var(--hgs-cyan);
+    background: var(--hgs-cyan-wash);
+    color: var(--hgs-text);
+}
+
+.library-name {
+    font-weight: 600;
+    font-size: 13.5px;
+}
+
+.library-summary {
+    .mono(10.5px);
+
+    color: var(--hgs-text-dim);
+}
+
+.library-save {
+    .button-reset();
+    .focus-ring();
+
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    padding: 9px 14px;
+    border: 1px dashed var(--hgs-line-strong);
+    color: var(--hgs-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+
+    &:hover {
+        border-color: var(--hgs-cyan);
+        color: var(--hgs-text);
+    }
+}
+
+.library-save-sign {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.libraries-state {
+    .mono();
+
+    flex: 0 1 auto;
+    padding: 9px 0 9px 4px;
+    text-transform: uppercase;
+    color: var(--hgs-text-faint);
+}

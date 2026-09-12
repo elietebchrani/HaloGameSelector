@@ -1,0 +1,62 @@
+.site-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+}
+
+.brand {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    text-decoration: none;
+    color: var(--hgs-text-soft);
+
+    &:hover .brand-name {
+        color: var(--hgs-text);
+    }
+}
+
+// The reticle dot that stands in for a logo.
+.brand-mark {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--hgs-cyan);
+    box-shadow: inset 0 0 0 2px var(--hgs-bg), 0 0 0 3px var(--hgs-cyan-wash);
+}
+
+.brand-name {
+    font-family: var(--hgs-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: color 0.12s ease;
+}
+
+.site-nav {
+    display: flex;
+    gap: 18px;
+
+    // NavLink renders its own <a>, which never carries this component's scope
+    // attribute, so the links have to be reached through ::deep.
+    ::deep .site-link {
+        font-family: var(--hgs-font-mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--hgs-text-dim);
+        transition: color 0.12s ease;
+
+        &:hover {
+            color: var(--hgs-text);
+        }
+
+        // NavLink adds this to whichever route is showing.
+        &.active {
+            color: var(--hgs-cyan);
+        }
+    }
+}

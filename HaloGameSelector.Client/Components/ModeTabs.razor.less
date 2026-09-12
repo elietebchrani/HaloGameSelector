@@ -1,0 +1,37 @@
+@import (reference) "../src/less/lib.less";
+
+.modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mode {
+    .button-reset();
+    .chip(false);
+    .focus-ring();
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 170px;
+    padding: 10px 20px;
+    transition: border-color 0.12s ease, background 0.12s ease;
+
+    &:hover {
+        border-color: var(--hgs-line-bright);
+    }
+}
+
+.mode-on {
+    .chip(true);
+}
+
+.mode-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.mode-sub {
+    .caption();
+}

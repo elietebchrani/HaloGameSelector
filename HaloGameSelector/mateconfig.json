@@ -1,0 +1,42 @@
+{
+  "builds": [
+    {
+      "name": "dev",
+      "css": {
+        "minify": false,
+        "sourceMap": false
+      }
+    }
+  ],
+  "files": [
+    {
+      "input": "src/css/app.less",
+      "output": "wwwroot/css/app.css"
+    },
+    {
+      "input": "Components/Layout/MainLayout.razor.less",
+      "output": "Components/Layout/MainLayout.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/Layout/SiteHeader.razor.less",
+      "output": "Components/Layout/SiteHeader.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/Layout/SiteFooter.razor.less",
+      "output": "Components/Layout/SiteFooter.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/Shared/StatusPage.razor.less",
+      "output": "Components/Shared/StatusPage.razor.css",
+      "minify": false
+    },
+    {
+      "input": "Components/Pages/About.razor.less",
+      "output": "Components/Pages/About.razor.css",
+      "minify": false
+    }
+  ]
+}

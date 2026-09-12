@@ -1,0 +1,15 @@
+@page "/error"
+@inject CloudPage CloudPage
+
+<StatusPage Code="500"
+            Heading="Something broke"
+            Text="An error stopped that request. Trying again usually clears it." />
+
+@code {
+    protected override void OnInitialized() =>
+        CloudPage
+            .SetTitle("Error")
+            .SetDescription("An error stopped that request.")
+            .SetIndexPage(false)
+            .SetFollowPage(false);
+}

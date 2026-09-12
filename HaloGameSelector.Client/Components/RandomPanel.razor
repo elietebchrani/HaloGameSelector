@@ -1,0 +1,33 @@
+@* One game rolled from every team size, mode and map — the shortcut past the whole grid. *@
+
+<section class="random">
+    <p class="random-note">Rolled from every team size, mode and map</p>
+
+    @if (State.Roll is { } roll)
+    {
+        <article class="roll">
+            <div class="roll-map" style="background-image: url('maps/@(roll.Map.Key).png')" role="img"
+                 aria-label="@roll.Map.Name"></div>
+
+            <div class="roll-body">
+                <h3 class="roll-objective">@roll.Objective.Name</h3>
+                <p class="roll-map-name">@roll.Map.Name</p>
+                <p class="roll-size">@roll.Size.Label · @roll.Size.Key · @roll.Size.Players players</p>
+                <p class="roll-detail">@roll.Objective.Detail</p>
+
+                <div class="roll-actions">
+                    <button type="button" class="roll-search @(State.Searching ? "roll-search-busy" : null)"
+                            @onclick="State.StartSearch">
+                        @(State.Searching ? $"Searching {State.Elapsed}s" : "Search this game")
+                    </button>
+                    <button type="button" class="roll-reroll" @onclick="State.Reroll">Reroll</button>
+                </div>
+            </div>
+        </article>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public required MatchmakingState State { get; set; }
+}

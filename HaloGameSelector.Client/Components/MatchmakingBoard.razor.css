@@ -1,0 +1,34 @@
+.board-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hgs-line);
+}
+.board-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.board-eyebrow {
+  font-family: var(--hgs-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hgs-text-dim);
+  margin: 0;
+  letter-spacing: 0.22em;
+}
+.board-heading {
+  font-family: var(--hgs-font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+  letter-spacing: 0.02em;
+}

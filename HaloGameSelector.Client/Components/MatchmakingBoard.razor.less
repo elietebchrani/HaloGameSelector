@@ -1,0 +1,31 @@
+@import (reference) "../src/less/lib.less";
+
+.board-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hgs-line);
+}
+
+.board-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.board-eyebrow {
+    .caption();
+
+    margin: 0;
+    letter-spacing: 0.22em;
+}
+
+.board-heading {
+    .display(40px);
+
+    margin: 0;
+    letter-spacing: 0.02em;
+}

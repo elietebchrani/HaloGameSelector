@@ -1,0 +1,117 @@
+// Shared Less for the selector's scoped component stylesheets.
+//
+// Imported with `(reference)` so the mixins below are inlined only where they are
+// used and nothing in this file is emitted on its own. Colours live in the global
+// stylesheet as custom properties (see HaloGameSelector/src/css/app.less), which is
+// what keeps one palette across the server pages and the WebAssembly components.
+
+// Typography ---------------------------------------------------------------
+
+.display(@size; @weight: 700) {
+    font-family: var(--hgs-font-display);
+    font-weight: @weight;
+    font-size: @size;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.mono(@size: 11px) {
+    font-family: var(--hgs-font-mono);
+    font-size: @size;
+    letter-spacing: 0.06em;
+}
+
+// A small all-caps monospace caption, the recurring label in this UI.
+.caption(@color: var(--hgs-text-dim)) {
+    .mono(11px);
+
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: @color;
+}
+
+// Surfaces -----------------------------------------------------------------
+
+.panel() {
+    border: 1px solid var(--hgs-line);
+    background: var(--hgs-panel);
+}
+
+.panel-header() {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--hgs-line);
+}
+
+// Controls -----------------------------------------------------------------
+
+// The shared shape of every clickable chip: mode, library, team size.
+.chip(@active) when (@active = true) {
+    border: 1px solid var(--hgs-cyan);
+    background: var(--hgs-cyan-wash);
+    color: var(--hgs-text);
+}
+
+.chip(@active) when (@active = false) {
+    border: 1px solid var(--hgs-line-strong);
+    background: transparent;
+    color: var(--hgs-text-soft);
+}
+
+.button-solid() {
+    .display(22px);
+
+    padding: 14px 34px;
+    border: 0;
+    background: var(--hgs-cyan);
+    color: var(--hgs-cyan-ink);
+    letter-spacing: 0.1em;
+    cursor: pointer;
+
+    &:disabled {
+        background: var(--hgs-line);
+        color: var(--hgs-text-dim);
+        cursor: not-allowed;
+    }
+}
+
+.button-ghost() {
+    .display(20px; 600);
+
+    padding: 14px 22px;
+    border: 1px solid var(--hgs-line-strong);
+    background: transparent;
+    color: var(--hgs-text-soft);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--hgs-line-bright);
+        color: var(--hgs-text);
+    }
+}
+
+// Resets a <button> back to the plain block the design draws.
+.button-reset() {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+.focus-ring() {
+    &:focus-visible {
+        outline: 2px solid var(--hgs-cyan);
+        outline-offset: 2px;
+    }
+}

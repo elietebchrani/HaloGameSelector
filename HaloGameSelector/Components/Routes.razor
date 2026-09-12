@@ -1,0 +1,10 @@
+@* CloudHeadContent renders into the section marked by CloudHeadPlaceholder in App.razor.
+   It sits outside the Router so it survives navigation. *@
+<CloudHeadContent />
+
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>

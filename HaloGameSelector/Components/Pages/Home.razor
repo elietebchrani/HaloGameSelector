@@ -1,0 +1,25 @@
+@page "/"
+@inject CloudPage CloudPage
+
+@* The board is the only interactive part of the site. Prerendered by the server, then
+   taken over by WebAssembly. *@
+<MatchmakingBoard @rendermode="InteractiveWebAssembly" />
+
+@code {
+    protected override void OnInitialized() =>
+        CloudPage
+            .SetTitle("Unranked matchmaking")
+            .SetDescription("Tick the team sizes, game modes and maps you actually want to play, save them as a library, and search only those. A Halo Infinite fan concept.")
+            .SetKeywords("halo infinite unranked, matchmaking concept, map picker, playlist builder, big team battle, arena")
+            .SetCanonical("/")
+            .AddStructuredData(new Dictionary<string, object>
+            {
+                ["@context"] = "https://schema.org",
+                ["@type"] = "WebApplication",
+                ["name"] = "Halo Game Selector",
+                ["applicationCategory"] = "GameApplication",
+                ["operatingSystem"] = "Web browser",
+                ["description"] = "A fan concept for Halo Infinite unranked matchmaking: pick the team sizes, modes and maps you want and search only those.",
+                ["author"] = Seo.Author()
+            });
+}
