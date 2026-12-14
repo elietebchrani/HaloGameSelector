@@ -20,6 +20,7 @@ Designed and built by **Elie Tebchrani** (*Decoder*).
 
 | Project | What it is |
 |---|---|
+| `HaloGameSelector.AppHost` | CoconutSharp Aspire AppHost: runs the site locally and deploys it to Cloudflare Pages. |
 | `HaloGameSelector` | ASP.NET Core host: statically rendered pages, the document head, and the static assets. |
 | `HaloGameSelector.Client` | Blazor WebAssembly: the selector itself and its data model. |
 
@@ -59,6 +60,20 @@ watch.
 ```bash
 dotnet run --project HaloGameSelector/HaloGameSelector.csproj
 ```
+
+Or start `HaloGameSelector.AppHost` (F5 in Visual Studio), which also opens the Aspire dashboard and the CoconutSharp launcher.
+
+## Publishing and hosting
+
+The site is a static website on Cloudflare Pages (project `halogameselector`, domain halogameselector.com). `dotnet publish` renders the pages, `sitemap.xml` and `robots.txt` to plain files with CoconutSharp.Blazor.Static (`build/StaticSite.targets`), in WebAssembly-islands mode: the pages are prerendered HTML, and the selector becomes interactive once the .NET WebAssembly runtime has loaded in the browser.
+
+```bash
+dotnet publish HaloGameSelector/HaloGameSelector.csproj -c Release
+```
+
+Pages are written as `about.html` rather than `about/index.html`, so Cloudflare Pages serves `/about` without a trailing-slash redirect. Canonical URLs, Open Graph and the sitemap use `Site:BaseUrl` from `appsettings.json`.
+
+To deploy, start the AppHost and use the CoconutSharp launcher in the dashboard. The first time, it asks for a Cloudflare API token for the account that holds halogameselector.com, and saves it encrypted in the AppHost's user secrets.
 
 ## Credits
 

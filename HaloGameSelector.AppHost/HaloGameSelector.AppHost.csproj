@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsAspireHost>true</IsAspireHost>
+		<IsPackable>false</IsPackable>
+		<UserSecretsId>71e131b9-ebbc-4f49-ba7a-f0cf0c9d65b9</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+		<PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+	</ItemGroup>
+
+	<!--
+		Static websites on Cloudflare Pages need CoconutSharp's AddStaticWebsite, which is not on NuGet yet:
+		referenced from the sibling CoconutSharpAspire checkout until it is released.
+	-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\CoconutSharp\CoconutSharpAspire\src\CoconutSharp.Aspire.Hosting\CoconutSharp.Aspire.Hosting.csproj" IsAspireProjectResource="false" />
+	</ItemGroup>
+
+	<Import Project="..\..\CoconutSharp\CoconutSharpAspire\src\CoconutSharp.Aspire.Hosting\build\CoconutSharp.Aspire.Hosting.targets" />
+
+</Project>

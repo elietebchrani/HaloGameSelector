@@ -1,0 +1,34 @@
+<Project>
+
+  <!--
+    Publishes the site as a static website (CoconutSharp.Blazor.Static): dotnet publish renders every page to HTML in the
+    publish folder's wwwroot. The library is referenced from a sibling checkout until it is published to NuGet.
+  -->
+  <PropertyGroup>
+    <CoconutSharpBlazorStaticRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'CoconutSharp', 'CoconutSharpBlazorStatic', 'src'))</CoconutSharpBlazorStaticRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(CoconutSharpBlazorStaticRoot)CoconutSharp.Blazor.Static\CoconutSharp.Blazor.Static.csproj" />
+    <ProjectReference Include="$(CoconutSharpBlazorStaticRoot)CoconutSharp.Blazor.Static.Analyzers\CoconutSharp.Blazor.Static.Analyzers.csproj" ReferenceOutputAssembly="false" OutputItemType="Analyzer" />
+  </ItemGroup>
+
+  <Import Project="$(CoconutSharpBlazorStaticRoot)CoconutSharp.Blazor.Static\build\CoconutSharp.Blazor.Static.targets" />
+
+  <!--
+    The site's URLs have no trailing slash (/about), and its canonical links, hreflang and sitemap say
+    so. Cloudflare Pages serves a/index.html at /a/ and redirects /a to it, but serves a.html at /a itself, so every page
+    except the home page is moved from a/index.html to a.html: each URL then answers 200 where it always has.
+  -->
+  <Target Name="UseUrlsWithoutTrailingSlash" AfterTargets="StaticExport" Condition="'$(StaticExport)' == 'true'">
+    <ItemGroup>
+      <_StaticPageIndex Include="$(_StaticExportSite)\**\index.html" Exclude="$(_StaticExportSite)\index.html" />
+      <_StaticPageIndex>
+        <Flat>$([System.String]::Copy('%(RootDir)%(Directory)').TrimEnd('\')).html</Flat>
+      </_StaticPageIndex>
+    </ItemGroup>
+
+    <Move SourceFiles="@(_StaticPageIndex)" DestinationFiles="@(_StaticPageIndex->'%(Flat)')" />
+  </Target>
+
+</Project>
